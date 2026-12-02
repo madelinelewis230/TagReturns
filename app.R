@@ -1,4 +1,3 @@
-
 library(shiny)
 
 custom_css <- "
@@ -291,13 +290,19 @@ home_page_ui <- tagList(
   div(
     class = "hero-banner",
     h1("IOWA FISH TAGGING & TELEMETRY", class = "hero-title"),
-    div(class = "hero-reward", "REPORT A TAGGED FISH"),
+    tags$a(
+      href = "https://docs.google.com/forms/d/e/1FAIpQLSdSgHWrGExy6QXphtUsKPAsAGPwbYWVuD1GUyWoOV39frp3cA/viewform?usp=sharing&ouid=109468086422713473989",
+      target = "_blank",
+      style = "text-decoration: none; color: inherit; display: inline-block;",
+      div(class = "hero-reward", "CLICK HERE TO REPORT A TAGGED FISH")
+    ),
     p(
       class = "hero-subtitle",
       "Select the waterbody where you caught your fish to view tag identification and reward details."
     )
   ),
   div(class = "hazard-stripe"),
+
   
   div(
     class = "main-content-container",
@@ -419,6 +424,8 @@ rathbun_page_ui <- tagList(
                 tags$li(strong("Hybrid Striped Bass:"), " Yellow dorsal external tag (near top fin), yellow belly external tag, and/or a metal jaw tag."),
                 tags$li(strong("Paddlefish:"), " Yellow belly external tag.")
               )
+             
+              
             )
           ),
           
@@ -428,8 +435,17 @@ rathbun_page_ui <- tagList(
             div(
               class = "custom-card-body",
               p(icon("phone"), strong(" Call Iowa DNR:"), " (641)-647-2406"),
-              p(icon("envelope"), strong(" Email:"), " fishtags@iastate.edu"),
-              p(style = "margin-bottom: 0;", icon("globe"), strong(" Visit:"), " https://tagreturns.nrem.iastate.edu/")
+              p(icon("envelope"), strong(" Email:"), "fishtags@iastate.edu"),
+              p(
+                style = "margin-bottom: 0;",
+                icon("globe"),
+                strong(" Visit: "),
+                tags$a(
+                  href = "https://docs.google.com/forms/d/e/1FAIpQLSdSgHWrGExy6QXphtUsKPAsAGPwbYWVuD1GUyWoOV39frp3cA/viewform?usp=sharing&ouid=109468086422713473989",
+                  target = "_blank",
+                  "Tag Reporting Form"
+                )
+              )
             )
           )
         ),
@@ -467,7 +483,11 @@ rathbun_page_ui <- tagList(
         tags$summary("What if I catch a fish with a different type of tag? Or a fish with an internal tag only?"),
         p(class = "faq-answer", "If you catch a fish with a different type of tag, or a fish with an internal tag only, please retain the tag and contact us. We will assess the eligibility for reward on a case-by-case basis.")
       ),
-      
+      tags$details(
+        class = "faq-item",
+        tags$summary("Are Walleye tags eligible for a reward?"),
+        p(class = "faq-answer", "Walleye tags are not currently eligible for a cash reward; however, we greatly appreciate it when anglers report or return them. Returned tags allow us to redeploy equipment and gather critical population data, directly helping us manage and improve the Rathbun Lake fishery.")
+      ),
       tags$details(
         class = "faq-item",
         tags$summary("What do I do if I catch a tagged fish and want to release it?"),
@@ -561,6 +581,15 @@ big_creek_page_ui <- tagList(
               p("Please note that there is no monetary reward for the return of tagged fish in Big Creek Lake. However, your tag returns are greatly appreciated and provide us with valuable information that we can use to improve the fishery. We can also provide you with information on the fish that you caught, such as it’s tagging history."),
               hr(),
               h5("Contact & Reporting:"),
+              p(
+                style = "margin-bottom: 0;",
+                icon("globe"),
+                strong(" Visit: "),
+                tags$a(
+                  href = "https://docs.google.com/forms/d/e/1FAIpQLSdSgHWrGExy6QXphtUsKPAsAGPwbYWVuD1GUyWoOV39frp3cA/viewform?usp=sharing&ouid=109468086422713473989",
+                  target = "_blank",
+                  "Tag Reporting Form"
+                )),
               p(strong("For large internal tags:")),
               p(icon("envelope"), strong(" Email:"), " fishtags@iastate.edu"),
               p(strong("For small internal tags:")),
